@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>İyi ki varsın sevgilim ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif}
+
+body{
+  background:black;
+  overflow:hidden;
+  text-align:center;
+}
+
+/* START SCREEN */
+#start{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+}
+#start button{
+  margin-top:20px;
+  padding:14px 34px;
+  font-size:20px;
+  border:none;
+  border-radius:30px;
+}
+
+/* MAIN */
+#main{
+  display:none;
+  min-height:100vh;
+  background:white;
+  color:black;
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  padding-top:30px;
+}
+
+/* TITLE */
+#title span{
+  font-size:42px;
+  font-weight:bold;
+}
+
+/* CAKE */
+#cake{
+  margin-top:40px;
+  width:280px;
+  height:120px;
+  background:#ff9aa2;
+  border-radius:20px;
+  position:relative;
+}
+#cake::before{
+  content:'';
+  position:absolute;
+  top:-60px;
+  left:20px;
+  width:240px;
+  height:60px;
+  background:#ffc1cc;
+  border-radius:20px;
+}
+
+/* CAKE TEXT */
+#cakeText{
+  position:absolute;
+  top:-40px;
+  width:100%;
+  font-size:18px;
+  font-weight:bold;
+}
+
+/* CANDLE */
+#candle{
+  width:20px;
+  height:70px;
+  background:#ff7675;
+  position:absolute;
+  top:-100px;
+  left:50%;
+  transform:translateX(-50%);
+  border-radius:6px;
+}
+#flame{
+  width:26px;
+  height:40px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-38px;
+  left:-3px;
+  animation:flicker .25s infinite;
+}
+@keyframes flicker{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+/* BUTTON */
+#blowBtn{
+  margin-top:30px;
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  background:#ff6b81;
+  color:white;
+  border-radius:30px;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  font-size:36px;
+  animation:fly 4s linear forwards;
+}
+@keyframes fly{
+  to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+  <h1>Open the lights ✨</h1>
+  <button onclick="start()">Touch ✨</button>
+</div>
+
+<div id="main">
+  <div id="title"></div>
+
+  <div id="cake">
+    <div id="cakeText">Happy 25th Birthday</div>
+
+    <div id="candle">
+      <div id="flame"></div>
+    </div>
+  </div>
+
+  <button id="blowBtn" onclick="blow()">Söndür 🎂</button>
+</div>
+
+<audio id="music" src="until-i-found-you.mp3"></audio>
+
+<script>
+function start(){
+  document.body.style.background="white";
+  document.getElementById("start").style.display="none";
+  document.getElementById("main").style.display="flex";
+
+  document.getElementById("music").play();
+
+  const text="İyi ki varsın sevgilim";
+  const colors=["red","orange","yellow","green","blue","purple","pink"];
+  let title=document.getElementById("title");
+
+  text.split("").forEach((l,i)=>{
+    let s=document.createElement("span");
+    s.textContent=l;
+    s.style.color=colors[i%colors.length];
+    title.appendChild(s);
+  });
+}
+
+function blow(){
+  document.getElementById("flame").style.display="none";
+
+  for(let i=0;i<35;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️ ilkbey ❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.bottom="-40px";
+    h.style.animationDuration=3+Math.random()*2+"s";
+    document.body.appendChild(h);
+  }
+}
+</script>
+
+</body>
+</html>
